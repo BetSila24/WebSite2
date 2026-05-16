@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güzellik Salonu & Kuaför Randevu Sistemi</title>
+    <style>
+        /* Genel Tasarım Ayarları */
+        :root {
+            --primary-color: #d4a373; /* Altın/Bronz tonu */
+            --secondary-color: #faedcd; /* Krem tonu */
+            --dark-color: #a0a1aa; /* Koyu gri/siyah */
+            --light-color: #fefae0;
+            --text-color: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #faf9f6;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigasyon Barı (Menü) */
+        header {
+            background-color: #ffffff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--dark-color);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero (Giriş) Bölümü */
+        /* Hero (Giriş) Bölümü */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('salon.jpg') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #bc8a5f;
+            transform: translateY(-2px);
+        }
+
+        /* Genel Bölüm Düzeni */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--dark-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Hizmetler Bölümü */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .service-price {
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        /* Randevu Formu Bölümü */
+        .booking-container {
+            background: white;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Footer (Alt Bilgi) */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        /* Mobil Uyum */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasyon Menüsü -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">PARLUNA<span>SALON</span></div>
+            <ul class="nav-links">
+                <li><a href="#anasayfa">Anasayfa</a></li>
+                <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+                <li><a href="#randevu">Randevu Al</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Giriş Ekranı (Hero) -->
+    <div id="anasayfa" class="hero">
+        <h1>Güzelliğinizi Keşfedin</h1>
+        <p>Uzman kadromuz ve modern ekipmanlarımızla size en iyi hizmeti sunmak için buradayız. Kendinize bir iyilik yapın ve hemen yerinizi ayırtın.</p>
+        <a href="#randevu" class="btn">Hemen Randevu Al</a>
+    </div>
+
+    <!-- Hizmetlerimiz Bölümü -->
+    <section id="hizmetler">
+        <h2 class="section-title">Hizmetlerimiz</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">✂</div>
+                <h3>Saç Kesim & Tasarım</h3>
+                <p>Yüz hatlarınıza en uygun modern ve trend saç kesimleri.</p>
+                <div class="service-price">450 TL'den başlayan</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Saç Boyama & Renklendirme</h3>
+                <p>Ombre, sombre ve organik boyalarla göz alıcı renkler.</p>
+                <div class="service-price">1200 TL'den başlayan</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💅</div>
+                <h3>Manikür & Pedikür</h3>
+                <p>Kalıcı oje ve profesyonel tırnak bakım hizmetleri.</p>
+                <div class="service-price">350 TL'den başlayan</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Cilt Bakımı</h3>
+                <p>Cildinizin ihtiyacı olan nem ve canlılığı geri kazandıran maskeler.</p>
+                <div class="service-price">800 TL'den başlayan</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Randevu Formu Bölümü -->
+    <section id="randevu" style="background-color: #f4f1ea;">
+        <h2 class="section-title">Online Randevu</h2>
+        <div class="booking-container">
+            <form action="#" method="POST" onsubmit="randevuOnayla(event)">
+                
+                <div class="form-group">
+                    <label for="adsoyad">Adınız Soyadınız</label>
+                    <input type="text" id="adsoyad" class="form-control" placeholder="Örn: Parluna" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefon">Telefon Numaranız</label>
+                    <input type="tel" id="telefon" class="form-control" placeholder="05xx xxx xx xx" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hizmet">Almak İstediğiniz Hizmet</label>
+                    <select id="hizmet" class="form-control" required>
+                        <option value="">Lütfen bir hizmet seçin</option>
+                        <option value="kesim">Saç Kesim & Tasarım</option>
+                        <option value="boya">Saç Boyama & Renklendirme</option>
+                        <option value="tirnak">Manikür & Pedikür</option>
+                        <option value="cilt">Cilt Bakımı</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tarih">Tarih Seçin</label>
+                        <input type="date" id="tarih" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="saat">Saat Seçin</label>
+                        <select id="saat" class="form-control" required>
+                            <option value="">Saat Seçiniz</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:30">10:30</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:30">14:30</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:30">17:30</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Randevuyu Tamamla</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer>
+        <p>&copy; 2026 Parluna Salon. Tüm Hakları Saklıdır.</p>
+        <p style="font-size: 12px; margin-top: 5px; color: #f9fafc;">Çalışma Saatleri: Her Gün 09:00 - 19:30</p>
+    </footer>
+
+    <!-- Küçük Bir Etkileşim İçin JavaScript -->
+    <script>
+        function randevuOnayla(event) {
+            event.preventDefault();
+            const ad = document.getElementById('adsoyad').value;
+            const hizmet = document.getElementById('hizmet').options[document.getElementById('hizmet').selectedIndex].text;
+            const tarih = document.getElementById('tarih').value;
+            const saat = document.getElementById('saat').value;
+
+            alert(`Teşekkürler Sayın ${ad}!\n\n${tarih} günü saat ${saat} için "${hizmet}" randevunuz başarıyla alınmıştır.`);
+            
+            // Formu sıfırla
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
